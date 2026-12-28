@@ -1,0 +1,42 @@
+# Airbnb w Paryżu – analiza ofert najmu krótkoterminowego
+
+## Źródło danych
+Dane pochodzą z Inside Airbnb (https://insideairbnb.com/get-the-data/), plik `listings.csv` 
+dla Paryża, stan na 16.06.2026. Inside Airbnb zbiera dane poprzez scrapowanie strony Airbnb.
+Do analizy przyjęłam definicję Airbnb dotyczącą najmu krótkoterminowego (pobyt poniżej 
+28 dni) i ograniczyłam dane wyłącznie do ofert spełniających ten warunek.
+
+Ważna uwaga o charakterze danych: to jest jednorazowy zrzut stanu na dany dzień (dane 
+publikowane są kwartalnie), nie dane historyczne/szeregowe. Wszystkie wnioski dotyczą 
+sytuacji na 16.06.2026, nie trendu w czasie.
+
+## Cel projektu
+Projekt miał charakter praktyczny/edukacyjny – celem było przećwiczenie pełnego procesu 
+pracy z danymi (czyszczenie w Pythonie -> wizualizacja w Power BI).
+Dane Inside Airbnb wybrałam głównie ze względu na ciekawą 
+strukturę (różne typy zmiennych, współrzędne geograficzne) –
+wnioski poniżej należy traktować jako ćwiczenie analityczne na konkretnym zbiorze, 
+a nie obraz rynku.
+
+## Uwaga o wiarygodności źródła danych
+Warto zaznaczyć, że dane Inside Airbnb, mimo szerokiego wykorzystania, bywają krytykowane
+pod kątem jakości. Badanie (Alsudais, 2020, "Incorrect Data in the Widely Used Inside Airbnb Dataset") wykazało m.in.:
+- błędy w przypisaniu recenzji do niewłaściwych ogłoszeń (wynikające z nakładania się 
+  identyfikatorów "miejsc" i "doświadczeń" Airbnb),
+- brak pełnej powtarzalności wyników między różnymi wydaniami tego samego zbioru danych.
+
+## Etap 1 — czyszczenie danych (Python)
+Dane były w relatywnie dobrym stanie wyjściowym, ale kilka spraw wymagało zaadresowania np.:
+- braki w cenie za noc -> usunięcie tych rekordów,
+- prawoskośny rozkład cen za noc oraz minimalnej liczby nocy do zarezerwowania -> wybór tylko minimum_nights < 28
+i usunięcie 4 rekordów o najwyższych (najbardziej skrajnych) wartościach price.
+
+Szczegóły i pozostałe działania: notebook `airbnb_czyszczenie.ipynb` w tym folderze.
+
+## Etap 2 — dashboard (Power BI)
+Po wyczyszczeniu danych zbudowałam interaktywny dashboard eksplorujący dane pod kilkoma 
+kątami: podstawowe statystyki w postaci kart, interaktywna mapa z podziałem na typ obiektu,
+ranking hostów z największą liczbą ofert, histogramy dla ceny za noc
+(z użyciem suwaka ze względu na wartości odstające) oraz minimalnej liczby nocy do wynajęcia.
+
+Dashboard: zrzuty ekranu w `README.md` / plik `airbnb_powerbi.pbix` w tym folderze.
